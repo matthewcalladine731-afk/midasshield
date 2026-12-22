@@ -1,0 +1,4 @@
+# Midas Shield settings
+reflect-multiplier: 1.0     # 1.0 = the attacker takes exactly the damage that was blocked
+swap-range: 30.0            # how far away you can swap with something you look at (blocks)
+swap-cooldown-seconds: 2    # time between swaps for the same player

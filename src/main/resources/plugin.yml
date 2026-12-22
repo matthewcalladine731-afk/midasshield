@@ -1,0 +1,14 @@
+name: MidasShield
+version: 1.0.0
+main: dev.midasshield.MidasShieldPlugin
+api-version: '1.21'
+description: A shield that reflects every blocked hit back at the attacker and swaps places with what you look at.
+commands:
+  midasshield:
+    description: Give the Midas Shield or reload the config.
+    usage: /midasshield <give|reload> [player]
+    permission: midasshield.admin
+permissions:
+  midasshield.admin:
+    description: Allows use of /midasshield.
+    default: op
