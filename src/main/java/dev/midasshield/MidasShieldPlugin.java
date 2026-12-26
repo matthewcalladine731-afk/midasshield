@@ -11,6 +11,7 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.Tag;
 import org.bukkit.GameMode;
 import org.bukkit.World;
 import org.bukkit.command.Command;
@@ -115,6 +116,14 @@ public final class MidasShieldPlugin extends JavaPlugin implements Listener, Com
 
         // Who should get it back?
         Entity raw = event.getDamager();
+
+        // Axes beat the shield: nothing is reflected and the normal game rules apply,
+        // so the hit is blocked and the shield is disabled for a few seconds.
+        if (raw instanceof LivingEntity melee && melee.getEquipment() != null
+                && Tag.ITEMS_AXES.isTagged(melee.getEquipment().getItemInMainHand().getType())) {
+            return;
+        }
+
         LivingEntity attacker = null;
         if (raw instanceof Projectile projectile && projectile.getShooter() instanceof LivingEntity shooter) {
             attacker = shooter;
